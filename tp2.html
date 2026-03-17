@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inscription · espace personnel</title>
+  <!-- Polices élégantes et modernes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+  <style>
+    /* 🎨 PALETTE CHIC & PROFESSIONNELLE — tons bleu nuit, gris argenté, or discret */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --night-deep: #0A1A2B;          /* fond principal : bleu nuit profond */
+      --navy-soft: #132437;            /* surface des cartes, légèrement plus clair */
+      --slate-rich: #1F2E40;           /* inputs / arrière-plans, gris-bleu */
+      --pearl-light: #EAEDF2;           /* texte principal blanc cassé */
+      --silver-mist: #A0B0C2;           /* texte secondaire, gris argenté */
+      --gold-subtle: #C4A77D;           /* or discret et chic pour les accents */
+      --gold-deep: #A6895F;              /* or plus soutenu (hover, boutons) */
+      --border-elegant: #2E3D4F;         /* bordures élégantes */
+      --success-sage: #7A9F8E;            /* vert sauge discret pour succès */
+      --error-dusty: #C47F7F;             /* rouge doux et poussiéreux */
+      --radius-card: 20px;
+      --radius-field: 12px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    body {
+      background: var(--night-deep);
+      font-family: 'Inter', sans-serif;
+      color: var(--pearl-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px 80px;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(196,167,125,0.02) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(160,176,194,0.02) 0%, transparent 40%);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 840px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ——— ENTÊTE ÉPURÉE, LÉGÈREMENT LUXUEUSE ——— */
+    .page-header {
+      margin-bottom: 2.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(196,167,125,0.2);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      background: var(--gold-subtle);
+      color: var(--night-deep);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      font-weight: 450;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, var(--gold-subtle));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ——— FORMULAIRE ——— */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--border-elegant);
+      border-radius: var(--radius-card);
+      padding: 2.2rem 2.2rem;
+      background: rgba(19,36,55,0.7);
+      backdrop-filter: blur(4px);
+      transition: var(--transition);
+    }
+
+    fieldset:focus-within {
+      border-color: var(--gold-subtle);
+      box-shadow: 0 8px 25px -12px rgba(196,167,125,0.3);
+    }
+
+    legend {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-subtle);
+      padding: 0 1rem;
+      background: var(--navy-soft);
+      border-left: 1px solid var(--border-elegant);
+      border-right: 1px solid var(--border-elegant);
+      line-height: 1.3;
+    }
+
+    /* ——— GRILLE ——— */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 620px) {
+      fieldset { padding: 1.5rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--silver-mist);
+    }
+
+    label .req {
+      color: var(--gold-subtle);
+      margin-left: 0.2rem;
+    }
+
+    input, select, textarea {
+      background: rgba(31,46,64,0.5);
+      border: 1px solid var(--border-elegant);
+      color: var(--pearl-light);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-field);
+      outline: none;
+      transition: var(--transition);
+      width: 100%;
+      backdrop-filter: blur(2px);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #5A6F82;
+      font-weight: 300;
+      font-size: 0.85rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-subtle);
+      box-shadow: 0 0 0 3px rgba(196,167,125,0.15);
+      background: rgba(31,46,64,0.7);
+    }
+
+    /* validation visuelle chic */
+    input:invalid:not(:placeholder-shown):not(:focus) {
+      border-color: var(--error-dusty);
+    }
+
+    input:valid:not(:placeholder-shown):not(:focus) {
+      border-color: var(--success-sage);
+    }
+
+    .hint {
+      font-size: 0.7rem;
+      color: var(--silver-mist);
+      margin-top: 0.2rem;
+    }
+
+    /* ——— RADIO / CHECKBOX ——— */
+    .radio-group, .check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .radio-label, .check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--silver-mist);
+      transition: color 0.2s;
+    }
+
+    .radio-label:hover, .check-label:hover {
+      color: var(--pearl-light);
+    }
+
+    .radio-label input, .check-label input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--gold-subtle);
+    }
+
+    /* ——— FILE INPUT ——— */
+    .file-wrap {
+      border: 2px dashed var(--border-elegant);
+      border-radius: var(--radius-field);
+      padding: 2rem 1.8rem;
+      text-align: center;
+      transition: border-color 0.2s;
+      margin-top: 0.8rem;
+      background: rgba(31,46,64,0.3);
+    }
+
+    .file-wrap:hover {
+      border-color: var(--gold-subtle);
+    }
+
+    .file-wrap input[type="file"] {
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .file-wrap label {
+      text-transform: none;
+      font-size: 0.85rem;
+      color: var(--silver-mist);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .file-wrap label .icon {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    }
+
+    #file-name {
+      font-size: 0.75rem;
+      color: var(--gold-subtle);
+      margin-top: 0.5rem;
+      font-weight: 400;
+    }
+
+    /* ——— CGU ——— */
+    .cgu-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--silver-mist);
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1.6;
+    }
+
+    .cgu-label input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: 0.2rem;
+      accent-color: var(--gold-subtle);
+      flex-shrink: 0;
+    }
+
+    .cgu-label a {
+      color: var(--gold-subtle);
+      text-decoration: none;
+      border-bottom: 1px dotted transparent;
+      transition: border-color 0.2s;
+    }
+
+    .cgu-label a:hover {
+      border-bottom-color: var(--gold-subtle);
+    }
+
+    /* ——— BOUTONS PRESTIGE ——— */
+    .submit-wrap {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    button[type="reset"] {
+      background: transparent;
+      border: 1px solid var(--border-elegant);
+      color: var(--silver-mist);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button[type="reset"]:hover {
+      border-color: var(--gold-subtle);
+      color: var(--pearl-light);
+    }
+
+    button[type="submit"] {
+      background: var(--gold-subtle);
+      border: none;
+      color: var(--night-deep);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.9rem 2.8rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px -10px rgba(196,167,125,0.5);
+    }
+
+    button[type="submit"]:hover {
+      background: var(--gold-deep);
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px -10px rgba(166,137,95,0.6);
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.98);
+    }
+
+    /* ——— TOAST ——— */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--success-sage);
+      color: var(--night-deep);
+      font-weight: 500;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      z-index: 999;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 10px 20px -8px #1E3A2A;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    select option { background: var(--navy-soft); color: var(--pearl-light); }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .char-count {
+      font-size: 0.7rem;
+      color: var(--silver-mist);
+      text-align: right;
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="page-header">
+    <span class="badge">Nouveau</span>
+    <h1 class="page-title">Créer un compte</h1>
+  </div>
+
+  <form id="reg-form" novalidate>
+
+    <!-- Informations personnelles -->
+    <fieldset>
+      <legend>Identité</legend>
+      <div class="grid-2" style="margin-top:0.5rem;">
+        <div class="field">
+          <label for="nom">Nom <span class="req">*</span></label>
+          <input type="text" id="nom" name="nom" placeholder="entrer votre prenom" required minlength="2" autocomplete="family-name"/>
+        </div>
+        <div class="field">
+          <label for="prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom" placeholder="entrer votre nom" required minlength="2" autocomplete="given-name"/>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="nom-prenom01@exemple.fr" required autocomplete="email"/>
+          <span class="hint">exemple : prenom@domaine.fr</span>
+        </div>
+        <div class="field">
+          <label for="telephone">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" required pattern="^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$" autocomplete="tel"/>
+          <span class="hint">format français : 06 12 34 56 78</span>
+        </div>
+        <div class="field">
+          <label for="ddn">Date de naissance <span class="req">*</span></label>
+          <input type="date" id="ddn" name="ddn" required autocomplete="bday"/>
+          <span class="hint" id="age-hint">Âge minimum : 18 ans</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Genre -->
+    <fieldset>
+      <legend>Genre</legend>
+      <div class="radio-group" style="margin-top:0.5rem;">
+        <label class="radio-label"><input type="radio" name="genre" value="homme" required/> Homme</label>
+        <label class="radio-label"><input type="radio" name="genre" value="femme"/> Femme</label>
+      </div>
+    </fieldset>
+
+    <!-- Localisation -->
+    <fieldset>
+      <legend>Localisation</legend>
+      <div style="display:flex; flex-direction:column; gap:1.2rem; margin-top:0.5rem;">
+        <div class="field">
+          <label for="pays">Pays <span class="req">*</span></label>
+          <select id="pays" name="pays" required autocomplete="country">
+            <option value="" disabled selected>– Sélectionnez –</option>
+            <option value="FR">France</option>
+            <option value="MA">Maroc</option>
+            <option value="BE">Belgique</option>
+            <option value="CH">Suisse</option>
+            <option value="CA">Canada</option>
+            <option value="DZ">Algérie</option>
+            <option value="TN">Tunisie</option>
+            <option value="SN">Sénégal</option>
+            <option value="CI">Côte d'Ivoire</option>
+            <option value="DE">Allemagne</option>
+            <option value="ES">Espagne</option>
+            <option value="IT">Italie</option>
+            <option value="GB">Royaume-Uni</option>
+            <option value="US">États-Unis</option>
+            <option value="other">Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ville">Ville <span class="req">*</span></label>
+          <input type="text" id="ville" name="ville" list="villes-list" placeholder="ex. Casablanca" required autocomplete="address-level2"/>
+          <datalist id="villes-list">
+            <option value="Paris">Paris</option>
+            <option value="Lyon">Lyon</option>
+            <option value="Casablanca">Casablanca</option>
+            <option value="Rabat">Rabat</option>
+            <option value="Bruxelles">Bruxelles</option>
+            <option value="Genève">Genève</option>
+            <option value="Montréal">Montréal</option>
+          </datalist>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Sécurité -->
+    <fieldset>
+      <legend>Sécurité</legend>
+      <div class="grid-2" style="margin-top:0.5rem;">
+        <div class="field">
+          <label for="password">Mot de passe <span class="req">*</span></label>
+          <input type="password" id="password" name="password" required pattern="^(?=.*[A-Z])(?=.*\d).{8,}$" autocomplete="new-password" placeholder="••••••••"/>
+          <span class="hint">8 caractères, 1 majuscule, 1 chiffre</span>
+        </div>
+        <div class="field">
+          <label for="password2">Confirmer <span class="req">*</span></label>
+          <input type="password" id="password2" name="password2" required autocomplete="new-password" placeholder="••••••••"/>
+          <span class="hint" id="pw-match-hint"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Centres d'intérêt -->
+    <fieldset>
+      <legend>Centres d'intérêt</legend>
+      <div class="check-group" style="margin-top:0.5rem;">
+        <label class="check-label"><input type="checkbox" name="interests" value="tech"/> Technologie</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="sport"/> Sport</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="art"/> Art & Design</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="musique"/> Musique</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="voyage"/> Voyage</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="cuisine"/> Cuisine</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="lecture"/> Lecture</label>
+        <label class="check-label"><input type="checkbox" name="interests" value="cinema"/> Cinéma</label>
+      </div>
+    </fieldset>
+
+    <!-- Biographie -->
+    <fieldset>
+      <legend>Biographie</legend>
+      <div class="field" style="margin-top:0.5rem;">
+        <textarea id="bio" name="bio" maxlength="500" placeholder="Parlez-nous de vous en quelques mots…" oninput="document.getElementById('bio-count').textContent = this.value.length + '/500'"></textarea>
+        <span class="char-count" id="bio-count">0/500</span>
+      </div>
+    </fieldset>
+
+    <!-- Photo de profil -->
+    <fieldset>
+      <legend>Photo de profil</legend>
+      <div class="file-wrap" onclick="document.getElementById('avatar').click()">
+        <input type="file" id="avatar" name="avatar" accept="image/*" onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : ''"/>
+        <label for="avatar">
+          <span class="icon">🖼️</span>
+          <span>Cliquez pour choisir une photo</span>
+          <span style="font-size:0.7rem;">(JPEG, PNG, WEBP)</span>
+          <span id="file-name"></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- CGU -->
+    <fieldset>
+      <legend>Finalisation</legend>
+      <div style="margin-top:0.5rem;">
+        <label class="cgu-label">
+          <input type="checkbox" id="cgu" name="cgu" required/>
+          <span>J'accepte les <a href="#">Conditions Générales</a> et la <a href="#">Politique de confidentialité</a>. <span class="req">*</span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="submit-wrap">
+      <button type="reset">Effacer</button>
+      <button type="submit">Créer mon compte →</button>
+    </div>
+
+  </form>
+</div>
+
+<div id="toast">✓ Compte créé avec succès</div>
+
+<script>
+  const form = document.getElementById('reg-form');
+  const pw = document.getElementById('password');
+  const pw2 = document.getElementById('password2');
+  const hintPw = document.getElementById('pw-match-hint');
+  const ddn = document.getElementById('ddn');
+  const ageHint = document.getElementById('age-hint');
+
+  // 18 ans minimum
+  const max = new Date();
+  max.setFullYear(max.getFullYear() - 18);
+  ddn.max = max.toISOString().split('T')[0];
+
+  // Vérification mot de passe
+  function checkPw() {
+    if (!pw2.value) { 
+      hintPw.innerHTML = '&nbsp;'; 
+      hintPw.style.color = ''; 
+      return; 
+    }
+    if (pw.value === pw2.value) {
+      hintPw.textContent = '✓ correspondent';
+      hintPw.style.color = 'var(--success-sage)';
+      pw2.setCustomValidity('');
+    } else {
+      hintPw.textContent = '✗ ne correspondent pas';
+      hintPw.style.color = 'var(--error-dusty)';
+      pw2.setCustomValidity('Les mots de passe ne correspondent pas.');
+    }
+  }
+  pw2.addEventListener('input', checkPw);
+  pw.addEventListener('input', checkPw);
+
+  // Âge
+  ddn.addEventListener('change', function() {
+    const birth = new Date(ddn.value);
+    const now = new Date();
+    const age = Math.floor((now - birth) / (365.25 * 24 * 3600 * 1000));
+    if (age < 18) {
+      ddn.setCustomValidity('Vous devez avoir au moins 18 ans.');
+      ageHint.textContent = '✗ Âge minimum : 18 ans';
+      ageHint.style.color = 'var(--error-dusty)';
+    } else {
+      ddn.setCustomValidity('');
+      ageHint.textContent = '✓ Âge vérifié : ' + age + ' ans';
+      ageHint.style.color = 'var(--success-sage)';
+    }
+  });
+
+  // Soumission
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      const first = form.querySelector(':invalid');
+      if (first) first.reportValidity();
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(function() { toast.style.display = 'none'; }, 4000);
+  });
+</script>
+</body>
+</html>
